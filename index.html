@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eSCHOLARIS - Foro de Discusión</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-dark-teal: #183942;
+            --color-gold: #F5BE10;
+            --color-warm-orange: #D96017;
+            --color-white: #FFFFFF;
+            --color-light-gray: #F8F9FA;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-white);
+            color: #333;
+        }
+
+        /* Barra de navegación */
+        nav {
+            background-color: var(--color-dark-teal);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            background-color: var(--color-gold);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--color-dark-teal);
+            font-size: 20px;
+        }
+
+        h1 {
+            margin: 0;
+            color: var(--color-white);
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .lang-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-lang {
+            padding: 8px 16px;
+            background-color: transparent;
+            color: var(--color-gold);
+            border: 2px solid var(--color-gold);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-lang.active {
+            background-color: var(--color-gold);
+            color: var(--color-dark-teal);
+        }
+
+        .btn-lang:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Encabezado principal */
+        .header {
+            background-color: var(--color-light-gray);
+            padding: 40px;
+            border-bottom: 4px solid var(--color-gold);
+            text-align: center;
+        }
+
+        .header h2 {
+            color: var(--color-dark-teal);
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0 0 12px 0;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 16px;
+            font-weight: 400;
+            margin: 0;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Contenido principal */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        /* Sección de instrucciones */
+        .instructions-section {
+            background-color: var(--color-light-gray);
+            border: 2px solid var(--color-gold);
+            border-radius: 12px;
+            padding: 28px;
+        }
+
+        .instructions-section h3 {
+            color: var(--color-warm-orange);
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0 0 16px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .bullet-dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background-color: var(--color-warm-orange);
+            border-radius: 50%;
+        }
+
+        .instructions-section p {
+            color: #333;
+            font-size: 15px;
+            font-weight: 500;
+            margin: 0 0 12px 0;
+            line-height: 1.6;
+        }
+
+        .topic-box {
+            background-color: var(--color-white);
+            padding: 16px 20px;
+            border-left: 4px solid var(--color-warm-orange);
+            border-radius: 4px;
+            margin: 16px 0;
+        }
+
+        .topic-box p {
+            color: var(--color-dark-teal);
+            font-size: 15px;
+            font-weight: 600;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .note-box {
+            background-color: #FFF9E6;
+            padding: 14px 16px;
+            border-radius: 6px;
+            margin-top: 16px;
+            border-left: 4px solid var(--color-gold);
+        }
+
+        .note-box p {
+            color: var(--color-dark-teal);
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0 0 6px 0;
+        }
+
+        .note-box p:last-child {
+            color: #555;
+            font-weight: 400;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* Pie de página */
+        footer {
+            background-color: var(--color-dark-teal);
+            color: var(--color-white);
+            text-align: center;
+            padding: 24px 40px;
+            margin-top: 60px;
+            font-size: 13px;
+            font-weight: 400;
+            border-top: 4px solid var(--color-gold);
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        /* Clases para ocultar/mostrar contenido */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Barra de navegación -->
+    <nav>
+        <div class="nav-left">
+            <div class="logo">e</div>
+            <h1>eSCHOLARIS</h1>
+        </div>
+        <div class="lang-buttons">
+            <button class="btn-lang active" data-lang="en" onclick="cambiarIdioma('en')">EN</button>
+            <button class="btn-lang" data-lang="es" onclick="cambiarIdioma('es')">ES</button>
+        </div>
+    </nav>
+
+    <!-- Encabezado principal -->
+    <div class="header">
+        <h2 class="subtitle-es hidden">Foro de Discusión Educativo</h2>
+        <h2 class="subtitle-en">Educational Discussion Forum</h2>
+        <p class="welcome-es hidden">Es un placer encontrarnos nuevamente en este nuevo foro. Hoy hablaremos sobre la comunicación.</p>
+        <p class="welcome-en">It is nice to meet again in this new forum. Today we will talk about communication.</p>
+    </div>
+
+    <!-- Contenido principal -->
+    <div class="container">
+        <!-- Sección de instrucciones -->
+        <div class="instructions-section">
+            <h3>
+                <span class="bullet-dot"></span>
+                <span class="instructions-title-es hidden">Instrucciones</span>
+                <span class="instructions-title-en">Instructions</span>
+            </h3>
+
+            <p class="instructions-text-es hidden">Elige uno de los siguientes temas y escribe sobre él:</p>
+            <p class="instructions-text-en">Choose one of the following topics and write about it:</p>
+
+            <div class="topic-box">
+                <p class="topic-es hidden">• Ventajas y desventajas del homeschooling y la comunicación</p>
+                <p class="topic-en">• Advantages and disadvantages of homeschooling and communication</p>
+            </div>
+
+            <div class="note-box">
+                <p class="note-title-es hidden">Nota importante:</p>
+                <p class="note-title-en">Important Note:</p>
+                <p class="note-text-es hidden">Recuerda comentar en una o más publicaciones de tus compañeros.</p>
+                <p class="note-text-en">Remember to comment on one or more of your classmates' posts.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pie de página -->
+    <footer>
+        <p class="footer-es hidden">© 2025 eSCHOLARIS | Educación para Plan de Madurez</p>
+        <p class="footer-en">© 2025 eSCHOLARIS | Education for Maturity Plan</p>
+    </footer>
+
+    <script>
+        function cambiarIdioma(idioma) {
+            // Cambiar clases activas en botones
+            document.querySelectorAll('.btn-lang').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-lang="${idioma}"]`).classList.add('active');
+
+            // Ocultar/mostrar todos los elementos según el idioma
+            const esElements = document.querySelectorAll('[class*="-es"]');
+            const enElements = document.querySelectorAll('[class*="-en"]');
+
+            if (idioma === 'es') {
+                esElements.forEach(el => el.classList.remove('hidden'));
+                enElements.forEach(el => el.classList.add('hidden'));
+            } else {
+                esElements.forEach(el => el.classList.add('hidden'));
+                enElements.forEach(el => el.classList.remove('hidden'));
+            }
+        }
+    </script>
+</body>
+</html>
